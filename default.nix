@@ -8,6 +8,7 @@
 {
   src,
   system ? builtins.currentSystem or "unknown-system",
+  mapLock ? _:_
 }:
 
 let
@@ -15,7 +16,7 @@ let
 
   lockFilePath = src + "/flake.lock";
 
-  lockFile = builtins.fromJSON (builtins.readFile lockFilePath);
+  lockFile = mapLock (builtins.fromJSON (builtins.readFile lockFilePath));
 
   fetchTree =
     builtins.fetchTree or (
